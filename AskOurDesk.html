@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskOurDesk — An AI sales desk for local businesses</title>
+<meta name="claude:search" content="Landing page for AskOurDesk, an AI sales desk that answers local business customers from approved facts and sends booking requests. Three tabs: home with a free pilot invitation, a demo business page with a big Call button that opens a phone-call style voice screen, open times and a sample chat, and a demo owner dashboard with schedule and booking requests. Clean white and teal small-business SaaS website.">
+
+<meta name="description" content="AskOurDesk answers your customers' questions 24/7 from your own business facts, shows your open times, and sends you booking requests to confirm. Now inviting 10 GTA businesses to try it free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--ink:#16181D;--muted:#5B606A;--line:#E4E4DF;--soft:#EDEDE8;--bg:#F6F6F3;--card:#fff;--teal:#0F766E;--teal-d:#115E59;--teal-bg:#E6F2F0;--teal-ink:#0B5D57;--green-bg:#DCFCE7;--green:#15803D;--green-ink:#14532D;--amber-bg:#FDEBD3;--amber:#92400E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.15;margin:0}
+a{color:var(--teal)}a:hover{color:var(--teal-d)}
+button,input{font-family:inherit;font-size:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-d);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid #D6D6D0}.btn-ghost:hover{background:var(--soft);color:var(--ink)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header + tabs */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--teal);display:block}
+.logo b{font-family:'Space Grotesk',sans-serif;font-size:20px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px}
+nav.tabs a{padding:9px 14px;border-radius:8px;text-decoration:none;color:#3F434B;font-weight:500;font-size:15px}
+nav.tabs a[aria-current="page"]{background:var(--teal-bg);color:var(--teal);font-weight:600}
+.view{display:none}.view.on{display:block}
+.demo-note{background:var(--amber-bg);color:var(--amber);font-size:14px;text-align:center;padding:8px 16px}
+
+/* home */
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(34px,5vw,56px);max-width:820px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:#3F434B;max-width:680px;margin:18px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat{padding:22px}
+.feat h3{font-size:18px;margin:10px 0 6px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center}
+section.block{padding:32px 0}
+section.block h2{font-size:28px;margin-bottom:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:600;align-items:center;justify-content:center;margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--muted);font-size:15px}
+.pilot{padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:16px}
+.pilot h2{font-size:28px;margin-bottom:8px;color:#fff}.pilot p{margin:0;color:#D4D6DB;max-width:560px}
+.pilot .btn-primary{background:#fff;color:var(--ink)}.pilot .btn-primary:hover{background:var(--soft)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--muted);font-weight:600}
+table.cmp td:first-child{font-weight:600}
+.tablebox{overflow-x:auto}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* business page demo */
+.bp{padding:28px 0 40px;display:flex;flex-direction:column;gap:20px}
+.bp-hero{padding:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.avail{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--green-bg);color:var(--green-ink);font-size:14px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.bp-hero h1{font-size:clamp(30px,4vw,42px);margin:14px 0 8px}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col-main{flex:3 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.col-side{flex:2 1 340px;min-width:0}
+.pad{padding:22px}
+.pad h2{font-size:20px;margin-bottom:4px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}
+.slot{min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #B9DCD7;background:#F0F8F7;color:var(--teal-ink);text-align:left;cursor:pointer}
+.slot small{display:block;font-size:13px;color:#3F6B66}.slot b{display:block;font-size:15px}
+.slot[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}.slot[aria-pressed="true"] small{color:#D8F0EC}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.svc div{padding:14px;border-radius:12px;background:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.facts small{display:block;font-size:13px;color:var(--muted)}
+.chat{display:flex;flex-direction:column;overflow:hidden}
+.chat-h{padding:16px 20px;border-bottom:1px solid var(--soft)}
+.chat-h h2{font-size:18px}
+.msgs{padding:18px;display:flex;flex-direction:column;gap:10px;background:#FBFBF9;min-height:300px;max-height:440px;overflow-y:auto}
+.m{max-width:85%;padding:10px 14px;font-size:14px;line-height:1.45}
+.m.me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:14px 14px 4px 14px}
+.m.desk{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid #D6D6D0;background:#fff;font-size:13px;cursor:pointer;min-height:36px}
+.chip:hover{background:var(--soft)}
+.ask{padding:12px 14px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--soft);margin-top:12px}
+.ask input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #D6D6D0;border-radius:10px;font-size:14px}
+.chat .fine{margin:0;padding:0 14px 10px;font-size:12px;color:var(--muted)}
+/* call */
+.btn-call{background:#15803D;color:#fff;gap:10px;min-height:52px;padding:0 24px;font-size:16px}.btn-call:hover{background:#166534;color:#fff}
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;display:none;box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:999px}
+body.on-demo .fab{display:inline-flex}
+.call{position:fixed;inset:0;z-index:50;background:#0B2E2B;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:32px 20px 28px;text-align:center}
+.call.open{display:flex}
+.call .who{margin-top:4vh}.call .who h2{font-size:26px;margin:18px 0 4px;color:#fff}.call .who p{margin:0;color:#A7C4C0;font-size:15px}
+.av{position:relative;width:132px;height:132px;margin:0 auto}
+.av b{position:absolute;inset:0;border-radius:50%;background:#14B8A6;color:#0B2E2B;font:600 44px 'Space Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;z-index:1}
+.av i{position:absolute;inset:0;border-radius:50%;border:2px solid #5EEAD4;opacity:0}
+.call[data-mode="speaking"] .av i{animation:ring 1.6s infinite}.call[data-mode="speaking"] .av i+i{animation-delay:.5s}
+.call[data-mode="listening"] .av b{box-shadow:0 0 0 6px rgba(94,234,212,.35)}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.status{font-size:15px;color:#D1E7E4;min-height:24px;margin-top:14px}
+.timer{font-variant-numeric:tabular-nums;color:#A7C4C0;font-size:14px}
+.caps{width:100%;max-width:520px;max-height:28vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cl{font-size:15px;line-height:1.45;padding:8px 12px;border-radius:12px;text-align:left;max-width:90%}
+.cl.desk{background:rgba(255,255,255,.1);align-self:flex-start}.cl.me{background:#14B8A6;color:#0B2E2B;align-self:flex-end}
+.qchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+.qchips button{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:13px;min-height:38px;cursor:pointer}
+.qchips button:hover{background:rgba(255,255,255,.1)}
+.ctrls{display:flex;gap:28px;align-items:flex-start;margin-top:16px}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#D1E7E4;background:none;border:0;cursor:pointer}
+.ctrl span{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14)}
+.ctrl.talk[aria-pressed="true"] span{background:#fff;color:#0B2E2B}
+.ctrl.end span{background:#DC2626}
+.ended{display:none;flex-direction:column;align-items:center;gap:12px;margin:auto 0}
+.call.done .ended{display:flex}.call.done .live{display:none}
+@media (prefers-reduced-motion:reduce){.call .av i{animation:none!important}}
+@media (max-width:600px){.qchips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;padding-bottom:4px}.qchips button{flex:none}.caps{max-height:36vh}.av{width:104px;height:104px}.av b{font-size:36px}.call .who{margin-top:1vh}}
+.mic{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid #D6D6D0;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mic[aria-pressed="true"]{background:#B91C1C;border-color:#B91C1C;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(185,28,28,.2)}}
+@media (prefers-reduced-motion:reduce){.mic[aria-pressed="true"]{animation:none}}
+
+/* dashboard demo */
+.dash{padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:24px}
+.side{flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:4px}
+.side span{padding:10px 12px;border-radius:8px;color:#3F434B;font-size:15px}
+.side span.on{background:var(--teal-bg);color:var(--teal);font-weight:600}
+.dmain{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.drow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.stat{padding:16px 18px}.stat small{font-size:13px;color:var(--muted)}.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;margin-top:2px}
+.toggle{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid #D6D6D0;background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}
+.sw{width:44px;height:26px;border-radius:999px;background:var(--teal);display:flex;align-items:center;justify-content:flex-end;padding:3px}
+.sw::after{content:"";width:20px;height:20px;border-radius:50%;background:#fff}
+.toggle[aria-pressed="false"] .sw{background:#C9C9C2;justify-content:flex-start}
+.week{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;min-width:620px}
+.week .d{font-size:13px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--soft);margin-bottom:6px}
+.week .f,.week .b{padding:8px;border-radius:6px;font-size:13px;margin-bottom:6px}
+.week .f{background:var(--teal-bg);color:var(--teal-ink);font-weight:500}.week .b{background:#F1F1EE;color:var(--muted)}
+.req{padding:12px 0;border-top:1px solid var(--soft)}
+.req .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.req .job{font-size:14px;color:#3F434B;margin:2px 0 10px}
+.req .acts{display:flex;flex-wrap:wrap;gap:8px}
+.req .btn{min-height:42px;font-size:14px;padding:0 14px}
+.done{font-size:14px;font-weight:600;color:var(--green)}
+.fld{display:flex;align-items:center;border:1px solid #D6D6D0;border-radius:8px;overflow:hidden}
+.fld input{flex:1;min-width:0;border:0;padding:12px;font-size:15px}
+.fld span{padding:12px;background:var(--bg);color:var(--muted);font-size:14px}
+.q{padding:10px 0;border-top:1px solid var(--soft);font-size:14px}.q small{display:block;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><i aria-hidden="true"></i><b>AskOurDesk</b></a>
+    <nav class="tabs" aria-label="Site">
+      <a href="#home">Home</a>
+      <a href="#demo-page">Demo: Business page</a>
+      <a href="#demo-dashboard">Demo: Owner dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="v-home" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <span class="tag" style="background:var(--teal-bg);color:var(--teal)">Now inviting 10 GTA businesses to try it free</span>
+      <h1 style="margin-top:16px">An AI sales desk for local businesses</h1>
+      <p class="lead">AskOurDesk answers your customers' questions 24/7 by chat or voice, using only the facts you approve. It shows your open times and sends you booking requests to confirm, so you don't lose customers while you're on a job.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="mailto:hello.askourdesk@gmail.com?subject=AskOurDesk%20free%20pilot&amp;body=Business%20name%3A%0ATrade%3A%0ACity%3A%0APhone%3A%0A">Join the free pilot</a>
+        <a class="btn btn-ghost" href="#demo-page">Try a demo call</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="grid3">
+        <div class="card feat"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Answers from your facts</h3><p>Hours, services, service area, price ranges. It only says what you've approved, and takes details when it doesn't know.</p></div>
+        <div class="card feat"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Shows when you're free</h3><p>Your open times come from your calendar (free/busy only). Customers pick a time and you confirm it.</p></div>
+        <div class="card feat"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Sends you the lead</h3><p>Name, phone and what they need, sent to you right away so you can follow up fast.</p></div>
+        <div class="card feat"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div><h3>Talk or type</h3><p>Customers can type or simply ask out loud on your page, and hear the answer spoken back.</p></div>
+        <div class="card feat"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><h3>Phone answering <span class="tag" style="background:var(--amber-bg);color:var(--amber);vertical-align:middle">Coming soon</span></h3><p>The same desk answering your business phone line. We're testing it now as an optional add-on.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="card step"><h3>Tell us your business facts</h3><p>Services, hours, area and the questions customers ask most.</p></div>
+        <div class="card step"><h3>We set up your desk</h3><p>Your own page, plus the chat on your website if you have one.</p></div>
+        <div class="card step"><h3>Customers ask, any time</h3><p>Day or night, they get answers and can request a time.</p></div>
+        <div class="card step"><h3>You confirm and do the job</h3><p>One tap to confirm. We review your facts every quarter.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Chatbot, AI receptionist or AI assistant?</h2>
+      <div class="card tablebox">
+        <table class="cmp">
+          <thead><tr><th></th><th>Old-style chatbot</th><th>AI receptionist</th><th>AI personal assistant</th><th>AskOurDesk</th></tr></thead>
+          <tbody>
+            <tr><td>What it is</td><td>Fixed menus and pre-written answers</td><td>AI that answers your phone</td><td>AI that helps you with email and tasks</td><td>AI that talks to your customers on the web</td></tr>
+            <tr><td>How it talks</td><td>Buttons and keywords</td><td>Natural speech on the phone</td><td>Natural language, mostly with you</td><td>Natural questions, typed or spoken</td></tr>
+            <tr><td>What it knows</td><td>Only its scripts</td><td>Your business information</td><td>Your inbox and accounts</td><td>Only the facts you approve</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:10px">AskOurDesk doesn't read your email or make up prices or promises. Answering your business phone line is a separate add-on we're testing now.</p>
+    </section>
+
+    <section class="block">
+      <div class="pilot">
+        <div>
+          <h2>Try it free as one of 10 pilot businesses</h2>
+          <p>We're starting with trades, salons, clinics and small shops in the GTA. Email us with your business name and trade, and we'll set up your desk with you.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello.askourdesk@gmail.com?subject=AskOurDesk%20free%20pilot&amp;body=Business%20name%3A%0ATrade%3A%0ACity%3A%0APhone%3A%0A">Email hello.askourdesk@gmail.com</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- DEMO: BUSINESS PAGE -->
+<main id="v-demo-page" class="view">
+  <div class="demo-note">Demo with a sample business. Not a real company.</div>
+  <div class="wrap bp">
+    <section class="card bp-hero">
+      <div style="flex:1 1 420px;min-width:0">
+        <span class="avail"><span class="dot"></span>Available today · 2–5 pm</span>
+        <h1>Joe's Plumbing &amp; Heating</h1>
+        <p class="muted" style="margin:0;font-size:17px">Licensed plumber serving Mississauga, Brampton and Oakville. Drains, water heaters and furnaces.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn-call" type="button" data-call><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call Joe's AI Assistant</button>
+        <a class="btn btn-ghost" href="#ask-box">Chat instead</a>
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="col-main">
+        <section class="card pad" id="times">
+          <h2>Next open times</h2>
+          <p class="muted" style="margin:0;font-size:14px">Pick a time to send Joe a request. He confirms by text.</p>
+          <div class="slots" id="slots"></div>
+          <p id="slot-msg" class="done" style="margin:12px 0 0" aria-live="polite"></p>
+        </section>
+        <section class="card pad">
+          <h2>Services</h2>
+          <div class="svc">
+            <div><b>Drain cleaning</b><div class="muted" style="font-size:14px">Kitchens, bathrooms, main lines</div></div>
+            <div><b>Water heaters</b><div class="muted" style="font-size:14px">Repair and replacement</div></div>
+            <div><b>Furnace repair</b><div class="muted" style="font-size:14px">Gas furnaces, all major brands</div></div>
+          </div>
+        </section>
+        <section class="card pad facts">
+          <div><small>Hours</small>Mon–Sat, 8 am–6 pm</div>
+          <div><small>Service area</small>Mississauga, Brampton, Oakville</div>
+          <div><small>Emergencies</small>Call-outs available, extra fee</div>
+        </section>
+      </div>
+
+      <section class="card chat col-side" id="ask-box">
+        <div class="chat-h"><h2>Ask Joe's AI Assistant</h2><p class="muted" style="margin:2px 0 0;font-size:13px">Answers 24/7 from Joe's own business facts</p></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="ask" id="askform">
+          <label for="askin" class="sr">Your question</label>
+          <input id="askin" placeholder="Type or tap the mic…" autocomplete="off">
+          <button class="mic" id="micbtn" type="button" aria-label="Speak your question" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+          <button class="btn btn-primary" type="submit" style="min-height:44px">Send</button>
+        </form>
+        <p class="fine" id="voicemsg" aria-live="polite">Tap the mic to ask out loud. Joe's AI assistant answers in a voice too.</p>
+        <p class="fine">Demo answers are pre-written for this sample business. Times are requests until Joe confirms them.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- DEMO: OWNER DASHBOARD -->
+<main id="v-demo-dashboard" class="view">
+  <div class="demo-note">Demo with sample data. This is what a business owner would see.</div>
+  <div class="wrap dash">
+    <div class="side" aria-hidden="true">
+      <span class="on">Overview</span><span>Schedule</span><span>Booking requests</span><span>Business facts</span><span>My page</span>
+    </div>
+    <div class="dmain">
+      <div class="drow" style="justify-content:space-between;align-items:center">
+        <div>
+          <h1 style="font-size:30px">Good morning, Joe</h1>
+          <p class="muted" style="margin:4px 0 0">Joe's Plumbing &amp; Heating · Sample week</p>
+        </div>
+        <button class="toggle" id="availbtn" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span id="availtxt"><b>Available today</b> · shown in "Available today"</span></button>
+      </div>
+
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div class="card stat"><small>New booking requests</small><b id="reqcount">3</b></div>
+        <div class="card stat"><small>Questions answered this week</small><b>27</b></div>
+        <div class="card stat"><small>Free time slots this week</small><b>9</b></div>
+        <div class="card stat"><small>Page visits this week</small><b>112</b></div>
+      </div>
+
+      <div class="drow">
+        <section class="card pad" style="flex:2 1 520px;min-width:0">
+          <div class="drow" style="justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+            <div><h2 style="font-size:18px">This week's free times</h2><p class="muted" style="margin:4px 0 0;font-size:13px"><span class="dot" style="margin-right:6px"></span>Synced with Google Calendar · free/busy only</p></div>
+            <button class="btn btn-ghost" style="min-height:42px;font-size:14px">Edit hours</button>
+          </div>
+          <div style="overflow-x:auto"><div class="week" id="week"></div></div>
+        </section>
+        <section class="card pad" style="flex:1 1 320px;min-width:0">
+          <h2 style="font-size:18px">Booking requests</h2>
+          <p class="muted" style="margin:0 0 8px;font-size:13px">Customers asked through Joe's page. He confirms each one.</p>
+          <div id="reqs"></div>
+        </section>
+      </div>
+
+      <div class="drow">
+        <section class="card pad" style="flex:1 1 300px;min-width:0">
+          <h2 style="font-size:18px;margin-bottom:10px">Business facts</h2>
+          <div class="facts" style="grid-template-columns:1fr;gap:10px;font-size:14px">
+            <div><small>Services</small>Drain cleaning, water heaters, furnace repair</div>
+            <div><small>Service area</small>Mississauga, Brampton, Oakville</div>
+            <div><small>Last reviewed</small>Reviewed every quarter, or sooner on request</div>
+          </div>
+        </section>
+        <section class="card pad" style="flex:1 1 300px;min-width:0">
+          <h2 style="font-size:18px;margin-bottom:10px">My page</h2>
+          <label for="wn" class="muted" style="font-size:13px;display:block;margin-bottom:6px">Web name</label>
+          <div class="fld"><input id="wn" value="joesplumbing"><span>.askourdesk.com</span></div>
+          <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" checked style="width:18px;height:18px;accent-color:#0F766E">Listed in directory: Plumbers · Mississauga</label>
+          <a class="btn btn-primary" href="#demo-page" style="margin-top:14px">View my page</a>
+        </section>
+        <section class="card pad" style="flex:1 1 300px;min-width:0">
+          <h2 style="font-size:18px;margin-bottom:6px">What customers asked</h2>
+          <div class="q">"Do you work on Saturdays?"<small>Answered from your hours</small></div>
+          <div class="q">"How much for a drain cleaning?"<small>Gave your price range · lead captured</small></div>
+          <div class="q">"Can you come to Milton?"<small>Outside your area · took details for you</small></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<button class="btn btn-call fab" type="button" data-call aria-label="Call Joe's AI Assistant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</button>
+
+<div class="call" id="call" role="dialog" aria-modal="true" aria-label="Call with Joe's AI Assistant">
+  <div class="who">
+    <div class="av"><i></i><i></i><b aria-hidden="true">J</b></div>
+    <h2>Joe's AI Assistant</h2>
+    <p>Automated · Joe's Plumbing &amp; Heating</p>
+    <div class="timer" id="ctimer">0:00</div>
+    <div class="status" id="cstatus" aria-live="polite">Connecting…</div>
+  </div>
+  <div class="caps live" id="ccaps" aria-live="polite"></div>
+  <div class="live" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="qchips" id="cchips"></div>
+    <div class="ctrls">
+      <button class="ctrl talk" id="ctalk" type="button" aria-pressed="false"><span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span><em id="ctalklbl" style="font-style:normal">Talk</em></button>
+      <button class="ctrl end" id="cend" type="button"><span><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 10.9"/><path d="M22 2 2 22"/></svg></span>End call</button>
+    </div>
+    <p style="margin:14px 0 0;font-size:12px;color:#A7C4C0">Demo with a sample business. Answers are pre-written.</p>
+  </div>
+  <div class="ended">
+    <h2 style="color:#fff;font-size:24px">Call ended</h2>
+    <p id="csum" style="margin:0;color:#D1E7E4;max-width:420px"></p>
+    <button class="btn btn-primary" id="cclose" type="button" style="background:#fff;color:#0B2E2B">Close</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AskOurDesk · HkrFila Can Corp. · Mississauga, Ontario</span>
+    <a href="mailto:hello.askourdesk@gmail.com">hello.askourdesk@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // tabs
+  var views={home:'v-home','demo-page':'v-demo-page','demo-dashboard':'v-demo-dashboard'};
+  function show(){
+    var h=(location.hash||'#home').slice(1);
+    var key=views[h]?h:(h==='times'||h==='ask-box'?'demo-page':'home');
+    Object.keys(views).forEach(function(k){document.getElementById(views[k]).classList.toggle('on',k===key)});
+    document.body.classList.toggle('on-demo',key==='demo-page');
+    document.querySelectorAll('nav.tabs a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    if(views[h])window.scrollTo(0,0);
+    else if(h){var el=document.getElementById(h);if(el)el.scrollIntoView();}
+  }
+  window.addEventListener('hashchange',show);show();
+
+  // business page: slots
+  var slotData=[['Today, Mon','2–5 pm'],['Tue','8–11 am'],['Wed','1–4 pm'],['Thu','8 am–12 pm'],['Thu','3–6 pm'],['Sat','9 am–1 pm']];
+  var slots=document.getElementById('slots'),slotMsg=document.getElementById('slot-msg');
+  slotData.forEach(function(s){
+    var b=document.createElement('button');b.className='slot';b.type='button';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<small></small><b></b>';b.querySelector('small').textContent=s[0];b.querySelector('b').textContent=s[1];
+    b.onclick=function(){
+      slots.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      slotMsg.textContent='Request ready for '+s[0]+', '+s[1]+'. In the real product, you’d add your name and phone and Joe confirms by text.';
+    };
+    slots.appendChild(b);
+  });
+
+  // business page: chat
+  var msgs=document.getElementById('msgs'),chips=document.getElementById('chips');
+  function add(t,who){var d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  var qa=[
+    {q:'Can you fix a leaking water heater this week?',a:'Yes, Joe repairs and replaces water heaters. His next open times are Tue 8–11 am or Wed 1–4 pm. Should I send him a request for one?',k:['water','heater','leak','hot water']},
+    {q:'Do you work on Saturdays?',a:'Yes. Joe works Monday to Saturday, 8 am to 6 pm. This Saturday he has 9 am–1 pm open.',k:['saturday','weekend','hours','open','sunday']},
+    {q:'Do you come to Milton?',a:'Joe serves Mississauga, Brampton and Oakville. Milton is outside his usual area, but I can take your details and he’ll let you know if he can help.',k:['milton','area','come to','travel','toronto','burlington']},
+    {q:'How much is a drain cleaning?',a:'Joe gives prices after a quick look at the job. If you share what’s happening and your area, I’ll send him a request and he’ll call you with a quote.',k:['price','cost','how much','quote','drain','clog']},
+    {q:'Is this an emergency service?',a:'Joe does emergency call-outs for an extra fee. If water is leaking right now, turn off the main water valve, and I’ll send Joe an urgent request.',k:['emergency','urgent','flood','burst','now']}
+  ];
+  // conversation engine: understands casual and formal wording, keeps a little context
+  var ctx={stage:null,slot:null,name:null},endNow=false;
+  var SLOTS={today:'today, 2 to 5 pm',monday:'today, 2 to 5 pm',tomorrow:'Tuesday, 8 to 11 am',tuesday:'Tuesday, 8 to 11 am',wednesday:'Wednesday, 1 to 4 pm',thursday:'Thursday, 8 am to noon or 3 to 6 pm',saturday:'Saturday, 9 am to 1 pm',weekend:'Saturday, 9 am to 1 pm'};
+  function norm(t){
+    t=' '+t.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()+' ';
+    var m={' u ':' you ',' ur ':' your ',' pls ':' please ',' plz ':' please ',' thx ':' thanks ',' ty ':' thank you ',' sat ':' saturday ',' tmrw ':' tomorrow ',' tmr ':' tomorrow ',' wanna ':' want to ',' gonna ':' going to ',' r ':' are ',' ya ':' you ',' yep ':' yes ',' yeah ':' yes ',' yup ':' yes ',' nope ':' no ',' nah ':' no ',' tues ':' tuesday ',' wed ':' wednesday ',' thurs ':' thursday ',' thu ':' thursday ',' fri ':' friday ',' mon ':' monday ',' sun ':' sunday ',' asap ':' as soon as possible ',' a c ':' ac '};
+    for(var k in m){t=t.split(k).join(m[k]);t=t.split(k).join(m[k]);}
+    return t;
+  }
+  function any(t,list){for(var i=0;i<list.length;i++){if(t.indexOf(' '+list[i]+' ')>-1||(list[i].indexOf(' ')>-1&&t.indexOf(list[i])>-1))return true;}return false;}
+  function dayIn(t){var d=['today','tomorrow','monday','tuesday','wednesday','thursday','friday','saturday','sunday','weekend'];for(var i=0;i<d.length;i++){if(t.indexOf(' '+d[i]+' ')>-1)return d[i];}return null;}
+  function answer(raw){
+    endNow=false;
+    var t=norm(raw),digits=(raw.match(/\d/g)||[]).length;
+    var formal=any(t,['would like','i wish','inquire','enquire','kindly','could you please','may i','good morning','good afternoon','good evening','i am writing','regarding']);
+    var casual=any(t,['hey','yo','lol','hiya','sup','gonna','wanna','dude']);
+    var lead=formal?'Certainly. ':(casual?'Sure! ':'');
+    var r=reply(t,raw,digits);
+    if(r.indexOf('Certainly')===0||r.indexOf('Sure')===0||r.indexOf('Hello')===0||r.indexOf('Hi')===0||r.indexOf('You’re')===0||r.indexOf('Thanks')===0||r.indexOf('Good')===0)lead='';
+    return lead+r;
+  }
+  function reply(t,raw,digits){
+    // 1) collecting contact details
+    if(ctx.stage==='contact'){
+      var nm=raw.match(/(?:my name is|name is|name's|this is|i am|i'm|im|it's|its)\s+([A-Za-z][A-Za-z'-]+)/i);
+      if(!nm&&digits>=10){var lw=raw.trim().match(/^([A-Za-z][A-Za-z'-]+)(?=[\s,]+[\d(+])/);if(lw&&!/^(call|phone|number|cell|mobile|my|it|its|text|yes|ok|okay|sure)$/i.test(lw[1]))nm=lw;}
+      if(nm)ctx.name=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+      if(digits>=10){
+        var who=ctx.name?', '+ctx.name:'';var when=ctx.slot?' for '+ctx.slot:'';
+        ctx.stage=null;
+        return 'Thank you'+who+'. I’ve passed your request'+when+' to Joe, and he’ll text you to confirm. (Demo only: nothing is actually sent.) Is there anything else I can help with?';
+      }
+      if(any(t,['no','never mind','nevermind','cancel','not now'])){ctx.stage=null;return 'No problem. Is there anything else I can help you with?';}
+      if(nm)return 'Thanks, '+ctx.name+'. And what’s the best phone number to reach you?';
+      if(!any(t,['what','how','when','where','why','do you','can you','price','hours'])&&t.trim().split(' ').length<=3&&/^[a-z' -]+$/.test(t.trim())){ctx.name=t.trim().replace(/^(it's|its|im|i'm|i am|this is|my name is|name is|it is)\s+/,'').replace(/\b\w/g,function(c){return c.toUpperCase()});return 'Thanks, '+ctx.name+'. And what’s the best phone number to reach you?';}
+    }
+    // 2) safety first
+    if(any(t,['smell gas','gas smell','gas leak','smells like gas'])){return 'For your safety: if you smell gas, leave the building now and call your gas company’s emergency line or 911 from outside. Don’t switch lights on or off. Once you’re safe, Joe can help with repairs.';}
+    // 3) goodbye / thanks
+    if(any(t,['bye','goodbye','good bye','that is all',"that's all",'thats all','nothing else','no thanks','no thank you','have a good','have a nice','talk later','see you'])){endNow=true;ctx.stage=null;return 'Thanks for contacting Joe’s Plumbing and Heating. Have a great day!';}
+    if(any(t,['thanks','thank you','appreciate','cheers','great thanks','perfect thanks'])){return 'You’re welcome! Is there anything else I can help you with?';}
+    // 4) who are you / real person
+    if(any(t,['robot','bot','ai','real person','human','are you joe','is this joe','automated','machine','are you real','who is this','who are you',"who's this"])){return 'I’m Joe’s AI assistant, not Joe himself. I answer from Joe’s approved business facts and pass requests to him. Would you like me to take a message for Joe?';}
+    if(any(t,['speak to','talk to','speak with','talk with','call me back','call back','callback','get joe','owner','manager','someone real'])){ctx.stage='contact';return 'Joe is usually out on jobs, but I can have him call you back. May I have your name and phone number?';}
+    // 5) rude or frustrated
+    if(any(t,['stupid','useless','idiot','dumb','wtf','damn','shit','fuck','annoying','not helpful'])){ctx.stage='contact';return 'I’m sorry I couldn’t help with that. I can pass your question straight to Joe. May I have your name and phone number?';}
+    // 6) emergency
+    if(any(t,['emergency','urgent','flood','flooding','flooded','burst','pipe burst','water everywhere','leaking now','no heat','no hot water','furnace stopped','overflowing','sewage','backing up'])){ctx.stage='contact';return 'That sounds urgent. If water is leaking, turn off the main water valve now. Joe does emergency call-outs for an extra fee. Please share your name, phone number and address area, and I’ll flag it as urgent for Joe.';}
+    // 7) services
+    var svc='';
+    if(any(t,['water heater','hot water','tank','tankless'])){svc='Yes, Joe repairs and replaces water heaters, including tankless units. ';}
+    else if(any(t,['drain','clog','clogged','blocked','toilet','sink','shower','tub','bathtub','backed up','slow drain'])){svc='Yes, Joe clears blocked drains, toilets, sinks and main lines. ';}
+    else if(any(t,['furnace','heating','heat','boiler','thermostat'])){svc='Yes, Joe repairs gas furnaces of all major brands. ';}
+    else if(any(t,['ac','air conditioning','air conditioner','cooling','duct','ducts'])){return 'Joe doesn’t do air conditioning or duct work. He handles drains, water heaters and furnaces. Is there anything plumbing or heating related I can help with?';}
+    else if(any(t,['electrical','electrician','roof','roofing','painting','renovation'])){return 'Sorry, Joe only does plumbing and heating work: drains, water heaters and furnaces. Is there anything like that I can help with?';}
+    else if(any(t,['what do you do','what do you offer','what services','your services','services','what can you fix','what kind of work'])){return 'Joe handles drain cleaning, water heater repair and replacement, and furnace repair, in Mississauga, Brampton and Oakville. What do you need help with?';}
+    // 8) area
+    var inArea=['mississauga','brampton','oakville','meadowvale','streetsville','port credit','erin mills','churchill meadows','cooksville','square one'];
+    var outArea=['milton','toronto','etobicoke','burlington','vaughan','markham','richmond hill','hamilton','scarborough','north york','caledon','georgetown','bolton','pickering','ajax','oshawa'];
+    for(var i=0;i<outArea.length;i++){if(t.indexOf(outArea[i])>-1){var c=outArea[i].replace(/\b\w/g,function(x){return x.toUpperCase()});ctx.stage='contact';return svc+c+' is outside Joe’s usual area of Mississauga, Brampton and Oakville. If you share your name and phone, he’ll let you know if he can make an exception.';}}
+    var cityHit=null;for(var j=0;j<inArea.length;j++){if(t.indexOf(inArea[j])>-1){cityHit=inArea[j];break;}}
+    if(!svc&&any(t,['area','serve','service area','cover','travel','where are you','located','location','based','come to','near me','do you come'])&&!cityHit){return 'Joe serves Mississauga, Brampton and Oakville. Which area are you in?';}
+    // 9) price
+    if(any(t,['price','prices','cost','costs','charge','rate','rates','fee','fees','how much','quote','estimate','expensive','cheap','pricing','free estimate'])){return svc+'Joe gives an exact price once he knows the job. Share a short description and your phone number, and he’ll call you with a quote. Emergency call-outs cost extra.';}
+    // 10) days, hours and booking
+    var day=dayIn(t);
+    var wantsBooking=any(t,['book','booking','appointment','schedule','available','availability','free','come over','come out','come by','come today','come tomorrow','when can','earliest','as soon as possible','soon','visit','send someone','fix it','set up','reserve','works for me','work for me']);
+    if(day==='sunday'){return svc+'Joe is closed on Sundays. His next open time is today from 2 to 5 pm. Would that work?';}
+    if(day==='friday'){ctx.stage='pick';return svc+'Friday is fully booked, I’m afraid. The nearest open times are Thursday afternoon, 3 to 6 pm, or Saturday, 9 am to 1 pm. Would either work?';}
+    if(ctx.stage==='pick'&&(day||any(t,['yes','sure','ok','okay','sounds good','that works','first one','the first','earliest','perfect']))){
+      ctx.slot=day&&SLOTS[day]?SLOTS[day]:(ctx.slot||'Tuesday, 8 to 11 am');ctx.stage='contact';
+      return 'Great, I’ll request '+ctx.slot+' for you. May I have your name and phone number so Joe can confirm?';
+    }
+    if(day&&SLOTS[day]){ctx.slot=SLOTS[day];ctx.stage='pick';return svc+'Joe has '+SLOTS[day]+' open. Would you like me to request that time?';}
+    if(any(t,['hours','open','close','closing','closed','what time','when are you','opening','business hours','working hours','work weekends','weekends'])){return svc+'Joe works Monday to Saturday, 8 am to 6 pm, and is closed Sundays.';}
+    if(wantsBooking||svc){ctx.stage='pick';ctx.slot='today, 2 to 5 pm';return svc+'Joe’s next open times are today from 2 to 5 pm, Tuesday 8 to 11 am, or Wednesday 1 to 4 pm. Which works best for you?';}
+    if(cityHit){var cc=cityHit.replace(/\b\w/g,function(x){return x.toUpperCase()});return 'Yes, Joe serves '+cc+'. What can he help you with?';}
+    // 11) small talk
+    if(any(t,['how are you','how are things',"how's it going",'how is it going','hows it going','what s up','whats up'])){return 'I’m doing well, thanks for asking! How can I help you today?';}
+    if(any(t,['hi','hello','hey','hiya','howdy','yo','good morning','good afternoon','good evening','greetings'])&&t.trim().split(' ').length<=6){return 'Hello! I can help with Joe’s services, hours, service area and open times. What do you need?';}
+    if(any(t,['yes','sure','ok','okay'])&&t.trim().split(' ').length<=3){return 'Great. What would you like help with: a booking, prices, hours or the service area?';}
+    if(any(t,['no'])&&t.trim().split(' ').length<=3){return 'No problem. Is there anything else I can help with?';}
+    if(any(t,['licensed','insured','insurance','certified','reviews','warranty','guarantee'])){return 'I don’t have those details in Joe’s approved facts, so I won’t guess. Joe can answer that himself. May I take your name and phone?';}
+    if(any(t,['pay','payment','credit card','cash','e transfer','etransfer','debit'])){return 'I don’t have Joe’s payment details in his approved facts. He can confirm when he calls. Would you like to leave your name and phone?';}
+    if(any(t,['weather','joke','news','sports','score','movie','recipe','stock','bitcoin','politics','sing'])){return 'I can only help with Joe\u2019s plumbing and heating: services, prices, hours, area and booking a time. What can I help you with?';}
+    ctx.stage='contact';
+    return 'I’m not sure about that one, and I only answer from Joe’s approved facts. If you share your name and phone, I’ll pass your question to Joe.';
+  }
+  function say(t){
+    try{if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=1;window.speechSynthesis.speak(u);}catch(e){}
+  }
+  function ask(text,spoken){if(!text.trim())return;add(text,'me');setTimeout(function(){var a=answer(text);add(a,'desk');if(spoken)say(a);},450);}
+
+  // voice: speak a question, hear the answer
+  var micbtn=document.getElementById('micbtn'),vmsg=document.getElementById('voicemsg');
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false;
+  micbtn.onclick=function(){
+    if(!SR){vmsg.textContent='Voice questions need Chrome, Edge or Safari on the live site. You can type here instead.';return;}
+    if(listening&&rec){try{rec.stop();}catch(e){}return;}
+    try{
+      rec=new SR();rec.lang='en-CA';rec.interimResults=false;rec.maxAlternatives=1;
+      rec.onstart=function(){listening=true;micbtn.setAttribute('aria-pressed','true');vmsg.textContent='Listening… ask your question.';};
+      rec.onresult=function(e){var t=e.results[0][0].transcript;vmsg.textContent='You said: “'+t+'”';ask(t,true);};
+      rec.onerror=function(e){vmsg.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?'Microphone access was blocked. Allow the mic in your browser, or type instead.':'Didn’t catch that. Tap the mic and try again.';};
+      rec.onend=function(){listening=false;micbtn.setAttribute('aria-pressed','false');};
+      rec.start();
+    }catch(e){vmsg.textContent='Voice isn’t available here. You can type instead.';}
+  };
+  add('Hi! I’m Joe’s AI assistant. Ask me about services, hours, area or open times.','desk');
+  qa.forEach(function(p){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=p.q;c.onclick=function(){ask(p.q)};chips.appendChild(c);});
+  document.getElementById('askform').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('askin');ask(i.value);i.value='';});
+
+  // call screen
+  var callEl=document.getElementById('call'),cst=document.getElementById('cstatus'),ctm=document.getElementById('ctimer'),
+      ccaps=document.getElementById('ccaps'),ctalk=document.getElementById('ctalk'),ctalkl=document.getElementById('ctalklbl'),
+      cchips=document.getElementById('cchips'),csum=document.getElementById('csum');
+  var inCall=false,secs=0,tick=null,crec=null,noMic=false,turns=0,lastFocus=null;
+  function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  function setSt(t,mode){cst.textContent=t;callEl.setAttribute('data-mode',mode||'');ctalk.setAttribute('aria-pressed',mode==='listening'?'true':'false');ctalkl.textContent=mode==='listening'?'Listening':'Talk';}
+  function capLine(who,t){var d=document.createElement('div');d.className='cl '+who;d.textContent=t;ccaps.appendChild(d);ccaps.scrollTop=ccaps.scrollHeight;}
+  function stopRec(){if(crec){try{crec.onend=null;crec.abort();}catch(e){}crec=null;}}
+  function speakThen(t,cb){
+    capLine('desk',t);setSt('Speaking…','speaking');
+    var done=false;function fin(){if(done)return;done=true;if(inCall&&cb)cb();}
+    try{
+      if('speechSynthesis' in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.onend=fin;u.onerror=fin;window.speechSynthesis.speak(u);setTimeout(fin,2500+t.length*90);return;}
+    }catch(e){}
+    setTimeout(fin,1200+t.length*40);
+  }
+  function idleMsg(){return noMic||!SR?'Voice isn’t available in this browser. Tap a question below.':'Tap Talk and ask your question.';}
+  function listen(){
+    if(!inCall)return;
+    if(!SR||noMic){setSt(idleMsg(),'idle');return;}
+    stopRec();
+    try{
+      var got=false;crec=new SR();crec.lang='en-CA';crec.interimResults=false;crec.maxAlternatives=1;
+      crec.onstart=function(){setSt('Listening… go ahead','listening');};
+      crec.onresult=function(e){got=true;var t=e.results[0][0].transcript;handle(t);};
+      crec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){noMic=true;}};
+      crec.onend=function(){crec=null;if(inCall&&!got&&callEl.getAttribute('data-mode')!=='speaking')setSt(noMic?idleMsg():'Didn’t catch that. Tap Talk to try again.','idle');};
+      crec.start();
+    }catch(e){noMic=true;setSt(idleMsg(),'idle');}
+  }
+  function handle(t){stopRec();turns++;capLine('me',t);setSt('Thinking…','thinking');setTimeout(function(){var a=answer(t);speakThen(a,endNow?function(){setTimeout(endCall,600);}:listen);},400);}
+  function openCall(){
+    lastFocus=document.activeElement;inCall=true;ctx={stage:null,slot:null,name:null};secs=0;turns=0;ccaps.innerHTML='';callEl.classList.remove('done');callEl.classList.add('open');
+    ctm.textContent='0:00';tick=setInterval(function(){secs++;ctm.textContent=fmt(secs);},1000);
+    setSt('Connecting…','');document.getElementById('cend').focus();
+    setTimeout(function(){if(inCall)speakThen('Hi, thanks for calling Joe’s Plumbing and Heating. I’m Joe’s AI assistant. How can I help you today?',listen);},700);
+  }
+  function endCall(){
+    inCall=false;stopRec();try{window.speechSynthesis.cancel();}catch(e){}clearInterval(tick);
+    csum.textContent='Call length '+fmt(secs)+'. '+(turns?'Joe gets a short summary of this call and your request by text.':'No question was asked this time.');
+    callEl.classList.add('done');document.getElementById('cclose').focus();
+  }
+  function closeCall(){callEl.classList.remove('open','done');if(lastFocus)lastFocus.focus();}
+  document.querySelectorAll('[data-call]').forEach(function(b){b.addEventListener('click',openCall);});
+  document.getElementById('cend').onclick=endCall;
+  document.getElementById('cclose').onclick=closeCall;
+  ctalk.onclick=function(){if(callEl.getAttribute('data-mode')==='listening'){stopRec();setSt('Tap Talk and ask your question.','idle');}else{try{window.speechSynthesis.cancel();}catch(e){}listen();}};
+  callEl.addEventListener('keydown',function(e){if(e.key==='Escape'){if(callEl.classList.contains('done'))closeCall();else endCall();}});
+  qa.forEach(function(p){var c=document.createElement('button');c.type='button';c.textContent=p.q;c.onclick=function(){if(inCall)handle(p.q);};cchips.appendChild(c);});
+
+  // dashboard: availability toggle
+  var ab=document.getElementById('availbtn'),at=document.getElementById('availtxt');
+  ab.onclick=function(){
+    var on=ab.getAttribute('aria-pressed')!=='true';ab.setAttribute('aria-pressed',on?'true':'false');
+    at.innerHTML=on?'<b>Available today</b> · shown in "Available today"':'<b>Fully booked today</b> · hidden from "Available today"';
+  };
+
+  // dashboard: week
+  var week=[['Mon',[0,'2–5 pm']],['Tue',['8–11 am',0]],['Wed',[0,'1–4 pm']],['Thu',['8 am–12 pm','3–6 pm']],['Fri',[0,0]],['Sat',['9 am–1 pm',0]],['Sun',[0]]];
+  var w=document.getElementById('week');
+  week.forEach(function(d){
+    var col=document.createElement('div');var h=document.createElement('div');h.className='d';h.textContent=d[0];col.appendChild(h);
+    d[1].forEach(function(s){var e=document.createElement('div');e.className=s?'f':'b';e.textContent=s||'Busy';col.appendChild(e);});
+    w.appendChild(col);
+  });
+
+  // dashboard: requests
+  var reqs=[['Priya S.','Tue 8–11 am','Water heater leaking, Meadowvale'],['Mark T.','Wed 1–4 pm','Kitchen drain blocked, Streetsville'],['Ana R.','Thu 3–6 pm','Furnace making noise, Brampton']];
+  var rbox=document.getElementById('reqs'),rc=document.getElementById('reqcount'),left=reqs.length;
+  reqs.forEach(function(r){
+    var el=document.createElement('div');el.className='req';
+    el.innerHTML='<div class="top"><strong></strong><span class="muted"></span></div><div class="job"></div><div class="acts"><button class="btn btn-primary" type="button">Confirm</button><button class="btn btn-ghost" type="button">Suggest another time</button></div>';
+    el.querySelector('strong').textContent=r[0];el.querySelector('.top span').textContent=r[1];el.querySelector('.job').textContent=r[2];
+    var acts=el.querySelector('.acts'),btns=acts.querySelectorAll('button');
+    function finish(msg){acts.innerHTML='';var s=document.createElement('span');s.className='done';s.textContent=msg;acts.appendChild(s);left--;rc.textContent=left;}
+    btns[0].onclick=function(){finish('Confirmed · customer gets a text');};
+    btns[1].onclick=function(){finish('Sent a new time suggestion');};
+    rbox.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>
