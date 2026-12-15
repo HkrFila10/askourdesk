@@ -659,7 +659,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   function answer(raw){
     endNow=false;
     if(!E)return 'Sorry, the demo could not load. Please refresh the page.';
-    var r=E.respond({text:raw,state:dstate,biz:DBIZ,slots:DSLOTS,qa:DQA,today:DTODAY});
+    var nowP=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');
+    var r=E.respond({text:raw,state:dstate,biz:DBIZ,slots:DSLOTS,qa:DQA,today:DTODAY,now:(+nowP[0])*60+(+nowP[1])});
     dstate=r.state;endNow=!!r.end;dChips=r.chips||[];var note='';var reply=r.reply.replace('{ref}',function(){return '#'+(++dRef);});
     r.actions.forEach(function(a){
       if(a.type==='booking'){try{addDemoReq(a.name||'New customer',a.change==='cancel'?'Cancel appointment':(a.change==='reschedule'?'Move to: ':'')+(a.slotText||'No time picked'),(a.change==='reschedule'?'RESCHEDULE: ':a.change==='cancel'?'CANCELLATION: ':'')+(a.urgent?'URGENT: ':'')+(a.job||'Booking request'));}catch(e){}note=' (Demo: open the Owner dashboard tab to see it arrive.)';}
