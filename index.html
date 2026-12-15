@@ -654,7 +654,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var r=E.respond({text:raw,state:dstate,biz:DBIZ,slots:DSLOTS,qa:DQA,today:DTODAY});
     dstate=r.state;endNow=!!r.end;var note='';
     r.actions.forEach(function(a){
-      if(a.type==='booking'){try{addDemoReq(a.name||'New customer',a.slotText||'No time picked',(a.urgent?'URGENT: ':'')+(a.job||'Booking request'));}catch(e){}note=' (Demo: open the Owner dashboard tab to see it arrive.)';}
+      if(a.type==='booking'){try{addDemoReq(a.name||'New customer',a.change==='cancel'?'Cancel appointment':(a.change==='reschedule'?'Move to: ':'')+(a.slotText||'No time picked'),(a.change==='reschedule'?'RESCHEDULE: ':a.change==='cancel'?'CANCELLATION: ':'')+(a.urgent?'URGENT: ':'')+(a.job||'Booking request'));}catch(e){}note=' (Demo: open the Owner dashboard tab to see it arrive.)';}
       else{try{addDemoQ(a.question||'Question',a.name);}catch(e){}note=' (Demo: it now shows under "Questions to answer" in the Owner dashboard tab.)';}
     });
     return r.reply.replace(/ Is there anything else I can help with\?$/,note+' Is there anything else I can help with?').replace(/(\?)$/,function(m){return m;})+(note&&!/anything else/.test(r.reply)?note:'');
