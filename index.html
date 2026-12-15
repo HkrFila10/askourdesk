@@ -766,12 +766,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var rbox=document.getElementById('reqs'),rc=document.getElementById('reqcount'),left=reqs.length;
   function reqCard(r,isNew){
     var el=document.createElement('div');el.className='req';
-    el.innerHTML='<div class="top"><strong></strong><span class="muted"></span></div><div class="job"></div><div class="acts"><button class="btn btn-primary" type="button">Confirm</button><button class="btn btn-ghost" type="button">Suggest another time</button></div>';
+    el.innerHTML='<div class="top"><strong></strong><span class="muted"></span></div><div class="job"></div><div class="acts"><button class="btn btn-primary" type="button">Confirm</button><button class="btn btn-ghost" type="button">Can’t do this time</button></div>';
     el.querySelector('strong').textContent=r[0]+(isNew?'  · just now':'');el.querySelector('.top span').textContent=r[1];el.querySelector('.job').textContent=r[2];
     var acts=el.querySelector('.acts'),btns=acts.querySelectorAll('button');
     function finish(msg){acts.innerHTML='';var s=document.createElement('span');s.className='done';s.textContent=msg;acts.appendChild(s);left--;rc.textContent=left;}
     btns[0].onclick=function(){finish('Confirmed · customer emailed, if they gave an email');};
-    btns[1].onclick=function(){finish('Sent a new time suggestion');};
+    btns[1].onclick=function(){finish('Customer emailed the other open times, if they gave an email');};
     return el;
   }
   reqs.forEach(function(r){rbox.appendChild(reqCard(r,false));});
