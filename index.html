@@ -664,6 +664,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     dstate=r.state;endNow=!!r.end;dChips=r.chips||[];var note='';var reply=r.reply.replace('{ref}',function(){return '#'+(++dRef);});
     r.actions.forEach(function(a){
       if(a.type==='booking'){try{addDemoReq(a.name||'New customer',a.change==='cancel'?'Cancel appointment':(a.change==='reschedule'?'Move to: ':'')+(a.slotText||'No time picked'),(a.change==='reschedule'?'RESCHEDULE: ':a.change==='cancel'?'CANCELLATION: ':'')+(a.urgent?'URGENT: ':'')+(a.job||'Booking request'));}catch(e){}note=' (Demo: open the Owner dashboard tab to see it arrive.)';}
+      else if(a.type==='email'){note=' (Demo: no email is really sent.)';}
       else{try{addDemoQ(a.question||'Question',a.name);}catch(e){}note=' (Demo: it now shows under "Questions to answer" in the Owner dashboard tab.)';}
     });
     return reply.replace(/(\n|\s)Is there anything else I can help with\?$/,(note?'\n'+note.trim():'')+'\nIs there anything else I can help with?').replace(/(\?)$/,function(m){return m;})+(note&&!/anything else/.test(reply)?note:'');
@@ -769,7 +770,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     el.querySelector('strong').textContent=r[0]+(isNew?'  · just now':'');el.querySelector('.top span').textContent=r[1];el.querySelector('.job').textContent=r[2];
     var acts=el.querySelector('.acts'),btns=acts.querySelectorAll('button');
     function finish(msg){acts.innerHTML='';var s=document.createElement('span');s.className='done';s.textContent=msg;acts.appendChild(s);left--;rc.textContent=left;}
-    btns[0].onclick=function(){finish('Confirmed · Joe calls the customer');};
+    btns[0].onclick=function(){finish('Confirmed · customer emailed, if they gave an email');};
     btns[1].onclick=function(){finish('Sent a new time suggestion');};
     return el;
   }
