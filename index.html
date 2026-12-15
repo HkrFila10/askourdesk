@@ -330,7 +330,7 @@ body.on-demo .fab{display:inline-flex}
         <div class="bp-id">
           <div class="bp-logo" aria-hidden="true">J</div>
           <div>
-            <span class="avail"><span class="dot"></span>Available today · 2–5 pm</span>
+            <span class="avail" id="davail"><span class="dot"></span><span id="davailt">Available today · 2–5 pm</span></span>
             <h1>Joe's Plumbing &amp; Heating</h1>
             <p class="muted" style="margin:0">Drains, water heaters and furnaces · Mississauga, Brampton, Oakville</p>
           </div>
@@ -488,6 +488,7 @@ body.on-demo .fab{display:inline-flex}
           <section class="card pad" id="d-qs">
             <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:6px">Questions to answer</h2>
             <p class="muted" style="margin:0 0 4px;font-size:13px">Your desk didn't know these. Answer once and it's added.</p>
+            <div id="dqs"></div>
             <div class="q">"Do you install water softeners?"<small>Asked twice this week</small></div>
             <div class="q">"Do you offer seniors' discounts?"<small>Asked once</small></div>
             <button class="btn btn-primary" style="margin-top:12px;min-height:40px;font-size:14px">Answer now</button>
@@ -577,6 +578,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </footer>
 
+<script src="desk-engine.js"></script>
 <script>
 (function(){
   // tabs
@@ -604,16 +606,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     }
   })();
 
-  // business page: slots
-  var slotData=[['Today, Mon','2–5 pm'],['Tue','8–11 am'],['Wed','1–4 pm'],['Thu','8 am–12 pm'],['Thu','3–6 pm'],['Sat','9 am–1 pm']];
+  // business page: demo data, using the same desk engine as real business pages (desk-engine.js)
+  var E=window.AskDesk;
+  function torontoDay(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+  var DTODAY=torontoDay(new Date());
+  function plus(iso,n){var d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  var pattern=[[['14:00','17:00']],[['08:00','11:00']],[['13:00','16:00']],[['08:00','12:00'],['15:00','18:00']],[],[['09:00','13:00']]];
+  var DSLOTS=[],sid=1,off=0,used=0;
+  while(used<pattern.length&&off<10){var day=plus(DTODAY,off);off++;if(new Date(day+'T12:00:00Z').getUTCDay()===0)continue;pattern[used].forEach(function(r){DSLOTS.push({id:sid++,day:day,start:r[0],end:r[1]});});used++;}
+  var DBIZ={name:"Joe's Plumbing & Heating",ownerName:'Joe',hours:'Monday to Saturday, 8 am to 6 pm',area:'Mississauga, Brampton and Oakville',
+    services:[{name:'Drain cleaning'},{name:'Water heaters'},{name:'Furnace repair'}],emergency:'Emergency call-outs are available for an extra fee.',availableToday:true};
+  var FILL={'How much do you charge?':'Joe quotes each job after a quick look. Share what you need and your phone number, and he will call you with a price.',
+    'What payment methods do you accept?':'Joe accepts debit, credit card and e-transfer.','Are you licensed and insured?':'Yes, Joe is a licensed plumber and fully insured.',
+    'How much is drain cleaning?':'Drain cleaning usually starts around $150, depending on the drain.','Do you offer emergency service?':'Yes, Joe does emergency call-outs, including evenings and weekends, for an extra fee.'};
+  var DQA=E?E.templateFor('plumber').map(function(x,i){return {id:i+1,question:x.question,variants:x.variants,answer:FILL[x.question]||x.answer,source:'demo'};}):[];
+  var dstate={},endNow=false;
+  function labelParts(s){var l=E.slotLabel(s,DTODAY),i=l.indexOf(', ');return [l.charAt(0).toUpperCase()+l.slice(1,i),l.slice(i+2),l];}
+  (function(){var t=document.getElementById('davailt');if(!t||!E||!DSLOTS.length)return;var f=DSLOTS[0],p=labelParts(f);t.textContent=f.day===DTODAY?'Available today · '+p[1]:'Next open · '+p[0]+', '+p[1];})();
   var slots=document.getElementById('slots'),slotMsg=document.getElementById('slot-msg');
-  slotData.forEach(function(s){
-    var b=document.createElement('button');b.className='slot';b.type='button';b.setAttribute('aria-pressed','false');
-    b.innerHTML='<small></small><b></b>';b.querySelector('small').textContent=s[0];b.querySelector('b').textContent=s[1];
+  if(E)DSLOTS.forEach(function(s){
+    var p=labelParts(s),b=document.createElement('button');b.className='slot';b.type='button';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<small></small><b></b>';b.querySelector('small').textContent=p[0];b.querySelector('b').textContent=p[1];
     b.onclick=function(){
-      slots.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});
-      b.setAttribute('aria-pressed','true');
-      slotMsg.textContent='Request ready for '+s[0]+', '+s[1]+'. In the real product, you’d add your name and phone and Joe calls you to confirm.';
+      slots.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+      slotMsg.textContent='';
+      dstate=Object.assign({},dstate,{stage:'pick',offered:[s.id],pending:{kind:'booking',text:dstate.topic||''}});
+      add('I’d like '+p[2],'me');setTimeout(function(){add(answer('yes'),'desk');},350);
+      var box=document.getElementById('ask-box');if(box&&box.scrollIntoView)box.scrollIntoView({behavior:'smooth',block:'nearest'});
     };
     slots.appendChild(b);
   });
@@ -628,120 +647,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     {q:'How much is a drain cleaning?',a:'Joe gives prices after a quick look at the job. If you share what’s happening and your area, I’ll send him a request and he’ll call you with a quote.',k:['price','cost','how much','quote','drain','clog']},
     {q:'Is this an emergency service?',a:'Joe does emergency call-outs for an extra fee. If water is leaking right now, turn off the main water valve, and I’ll send Joe an urgent request.',k:['emergency','urgent','flood','burst','now']}
   ];
-  // conversation engine: understands casual and formal wording, keeps a little context
-  var ctx={stage:null,slot:null,name:null},endNow=false;
-  var SLOTS={today:'today, 2 to 5 pm',monday:'today, 2 to 5 pm',tomorrow:'Tuesday, 8 to 11 am',tuesday:'Tuesday, 8 to 11 am',wednesday:'Wednesday, 1 to 4 pm',thursday:'Thursday, 8 am to noon or 3 to 6 pm',saturday:'Saturday, 9 am to 1 pm',weekend:'Saturday, 9 am to 1 pm'};
-  function norm(t){
-    t=' '+t.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()+' ';
-    var m={' u ':' you ',' ur ':' your ',' pls ':' please ',' plz ':' please ',' thx ':' thanks ',' ty ':' thank you ',' sat ':' saturday ',' tmrw ':' tomorrow ',' tmr ':' tomorrow ',' wanna ':' want to ',' gonna ':' going to ',' r ':' are ',' ya ':' you ',' yep ':' yes ',' yeah ':' yes ',' yup ':' yes ',' nope ':' no ',' nah ':' no ',' tues ':' tuesday ',' wed ':' wednesday ',' thurs ':' thursday ',' thu ':' thursday ',' fri ':' friday ',' mon ':' monday ',' sun ':' sunday ',' asap ':' as soon as possible ',' a c ':' ac '};
-    for(var k in m){t=t.split(k).join(m[k]);t=t.split(k).join(m[k]);}
-    return t;
-  }
-  function any(t,list){for(var i=0;i<list.length;i++){if(t.indexOf(' '+list[i]+' ')>-1||(list[i].indexOf(' ')>-1&&t.indexOf(list[i])>-1))return true;}return false;}
-  function dayIn(t){var d=['today','tomorrow','monday','tuesday','wednesday','thursday','friday','saturday','sunday','weekend'];for(var i=0;i<d.length;i++){if(t.indexOf(' '+d[i]+' ')>-1)return d[i];}return null;}
+  // every message goes through the real desk engine (same rules as app.askourdesk.com pages)
   function answer(raw){
     endNow=false;
-    var t=norm(raw),digits=(raw.match(/\d/g)||[]).length;
-    var formal=any(t,['would like','i wish','inquire','enquire','kindly','could you please','may i','good morning','good afternoon','good evening','i am writing','regarding']);
-    var casual=any(t,['hey','yo','lol','hiya','sup','gonna','wanna','dude']);
-    var lead=formal?'Certainly. ':(casual?'Sure! ':'');
-    var r=reply(t,raw,digits);
-    if(r.indexOf('Certainly')===0||r.indexOf('Sure')===0||r.indexOf('Hello')===0||r.indexOf('Hi')===0||r.indexOf('You’re')===0||r.indexOf('Thanks')===0||r.indexOf('Good')===0)lead='';
-    return lead+r;
-  }
-  var OPEN=[['today, 2 to 5 pm','monday',840,1020],['Tuesday, 8 to 11 am','tuesday',480,660],['Wednesday, 1 to 4 pm','wednesday',780,960],['Thursday, 8 am to noon','thursday',480,720],['Thursday, 3 to 6 pm','thursday',900,1080],['Saturday, 9 am to 1 pm','saturday',540,780]];
-  function timeTest(raw){
-    var r=raw.toLowerCase().replace(/[\u2013\u2014]/g,'-');
-    function c(h,m,ap){h=+h;m=+(m||0);if(ap){return [((h%12)+(ap.charAt(0)==='p'?12:0))*60+m];}if(h>12)return [h*60+m];return [h*60+m,(h%12+12)*60+m].filter(function(v){return v>=360&&v<=1260;});}
-    var g=r.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|to|till|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
-    if(g){var a=c(g[1],g[2],g[3]),b=c(g[4],g[5],g[6]);if(a.length&&b.length)return function(s){return a.indexOf(s[2])>-1&&b.indexOf(s[3])>-1;};}
-    var o=r.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/)||r.match(/\b(?:at|around)\s+(\d{1,2})(?::(\d{2}))?\b/);
-    if(o){var v=c(o[1],o[2],o[3]);if(v.length)return function(s){return v.some(function(x){return x>=s[2]&&x<s[3];});};}
-    if(/\bmorning\b/.test(r))return function(s){return s[2]<720;};
-    if(/\bafternoon\b/.test(r))return function(s){return s[3]>720&&s[2]<1020;};
-    if(/\bevening\b/.test(r))return function(s){return s[3]>1020;};
-    return null;
-  }
-  function listOr(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' or '+a[a.length-1];}
-  function reply(t,raw,digits){
-    // 1) collecting contact details
-    if(ctx.stage==='contact'){
-      var nm=raw.match(/(?:my name is|name is|name's|this is|i am|i'm|im|it's|its)\s+([A-Za-z][A-Za-z'-]+)/i);
-      if(!nm&&digits>=10){var lw=raw.trim().match(/^([A-Za-z][A-Za-z'-]+)(?=[\s,]+[\d(+])/);if(lw&&!/^(call|phone|number|cell|mobile|my|it|its|text|yes|ok|okay|sure)$/i.test(lw[1]))nm=lw;}
-      if(nm)ctx.name=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
-      if(digits>=10){
-        var who=ctx.name?', '+ctx.name:'';var when=ctx.slot?' for '+ctx.slot:'';
-        ctx.stage=null;try{addDemoReq(ctx.name||'New customer',ctx.slot||'No time picked',ctx.job||'Booking request from Joe’s page');}catch(e){}ctx.job=null;ctx.day=null;
-        return 'Thank you'+who+'. I’ve passed your request'+when+' to Joe, and he’ll call you to confirm. (Demo: open the Owner dashboard tab to see it arrive.) Is there anything else I can help with?';
-      }
-      if(any(t,['no','never mind','nevermind','cancel','not now'])){ctx.stage=null;return 'No problem. Is there anything else I can help you with?';}
-      if(nm)return 'Thanks, '+ctx.name+'. And what’s the best phone number to reach you?';
-      if(any(t,['yes','sure','ok','okay'])&&t.trim().split(' ').length<=3)return 'Great. What name and phone number should Joe use to reach you?';
-      if(!any(t,['what','how','when','where','why','do you','can you','price','hours','morning','afternoon','evening','today','tomorrow','monday','tuesday','wednesday','thursday','friday','saturday','sunday','am','pm','yes','no','ok','okay','sure','thanks','hello','hi','hey'])&&!/\d/.test(raw)&&t.trim().split(' ').length<=3&&/^[a-z' -]+$/.test(t.trim())){ctx.name=t.trim().replace(/^(it's|its|im|i'm|i am|this is|my name is|name is|it is)\s+/,'').replace(/\b\w/g,function(c){return c.toUpperCase()});return 'Thanks, '+ctx.name+'. And what’s the best phone number to reach you?';}
-    }
-    // 2) safety first
-    if(any(t,['smell gas','gas smell','gas leak','smells like gas'])){return 'For your safety: if you smell gas, leave the building now and call your gas company’s emergency line or 911 from outside. Don’t switch lights on or off. Once you’re safe, Joe can help with repairs.';}
-    // 3) goodbye / thanks
-    if(any(t,['bye','goodbye','good bye','that is all',"that's all",'thats all','nothing else','no thanks','no thank you','have a good','have a nice','talk later','see you'])){endNow=true;ctx.stage=null;return 'Thanks for contacting Joe’s Plumbing and Heating. Have a great day!';}
-    if(any(t,['thanks','thank you','appreciate','cheers','great thanks','perfect thanks'])){return 'You’re welcome! Is there anything else I can help you with?';}
-    // 4) who are you / real person
-    if(any(t,['robot','bot','ai','real person','human','are you joe','is this joe','automated','machine','are you real','who is this','who are you',"who's this"])){return 'I’m Joe’s automated assistant, not Joe himself. I only answer from Joe’s approved answers and pass requests to him. Would you like me to take a message for Joe?';}
-    if(any(t,['speak to','talk to','speak with','talk with','call me back','call back','callback','get joe','owner','manager','someone real'])){ctx.stage='contact';return 'Joe is usually out on jobs, but I can have him call you back. May I have your name and phone number?';}
-    // 5) rude or frustrated
-    if(any(t,['stupid','useless','idiot','dumb','wtf','damn','shit','fuck','annoying','not helpful'])){ctx.stage='contact';return 'I’m sorry I couldn’t help with that. I can pass your question straight to Joe. May I have your name and phone number?';}
-    // 6) emergency
-    if(any(t,['emergency','urgent','flood','flooding','flooded','burst','pipe burst','water everywhere','leaking now','no heat','no hot water','furnace stopped','overflowing','sewage','backing up'])){ctx.stage='contact';ctx.job='URGENT: '+raw.slice(0,70);return 'That sounds urgent. If water is leaking, turn off the main water valve now. Joe does emergency call-outs for an extra fee. Please share your name, phone number and address area, and I’ll flag it as urgent for Joe.';}
-    // 7) services
-    var svc='';
-    if(any(t,['water heater','hot water','tank','tankless'])){svc='Yes, Joe repairs and replaces water heaters, including tankless units. ';}
-    else if(any(t,['drain','clog','clogged','blocked','toilet','sink','shower','tub','bathtub','backed up','slow drain'])){svc='Yes, Joe clears blocked drains, toilets, sinks and main lines. ';}
-    else if(any(t,['furnace','heating','heat','boiler','thermostat'])){svc='Yes, Joe repairs gas furnaces of all major brands. ';}
-    else if(any(t,['ac','air conditioning','air conditioner','cooling','duct','ducts'])){return 'Joe doesn’t do air conditioning or duct work. He handles drains, water heaters and furnaces. Is there anything plumbing or heating related I can help with?';}
-    else if(any(t,['electrical','electrician','roof','roofing','painting','renovation'])){return 'Sorry, Joe only does plumbing and heating work: drains, water heaters and furnaces. Is there anything like that I can help with?';}
-    else if(any(t,['what do you do','what do you offer','what services','your services','services','what can you fix','what kind of work'])){return 'Joe handles drain cleaning, water heater repair and replacement, and furnace repair, in Mississauga, Brampton and Oakville. What do you need help with?';}
-    // 8) area
-    var inArea=['mississauga','brampton','oakville','meadowvale','streetsville','port credit','erin mills','churchill meadows','cooksville','square one'];
-    var outArea=['milton','toronto','etobicoke','burlington','vaughan','markham','richmond hill','hamilton','scarborough','north york','caledon','georgetown','bolton','pickering','ajax','oshawa'];
-    for(var i=0;i<outArea.length;i++){if(t.indexOf(outArea[i])>-1){var c=outArea[i].replace(/\b\w/g,function(x){return x.toUpperCase()});ctx.stage='contact';return svc+c+' is outside Joe’s usual area of Mississauga, Brampton and Oakville. If you share your name and phone, he’ll let you know if he can make an exception.';}}
-    var cityHit=null;for(var j=0;j<inArea.length;j++){if(t.indexOf(inArea[j])>-1){cityHit=inArea[j];break;}}
-    if(!svc&&any(t,['area','serve','service area','cover','travel','where are you','located','location','based','come to','near me','do you come'])&&!cityHit){return 'Joe serves Mississauga, Brampton and Oakville. Which area are you in?';}
-    // 9) price
-    if(any(t,['price','prices','cost','costs','charge','rate','rates','fee','fees','how much','quote','estimate','expensive','cheap','pricing','free estimate'])){return svc+'Joe gives an exact price once he knows the job. Share a short description and your phone number, and he’ll call you with a quote. Emergency call-outs cost extra.';}
-    // 10) days, hours and booking
-    var day=dayIn(t);
-    var wantsBooking=any(t,['book','booking','appointment','schedule','available','availability','free','come over','come out','come by','come today','come tomorrow','when can','earliest','as soon as possible','soon','visit','send someone','fix it','set up','reserve','works for me','work for me']);
-    if(day==='sunday'){return svc+'Joe is closed on Sundays. His next open time is today from 2 to 5 pm. Would that work?';}
-    if(day==='friday'){ctx.stage='pick';return svc+'Friday is fully booked, I’m afraid. The nearest open times are Thursday afternoon, 3 to 6 pm, or Saturday, 9 am to 1 pm. Would either work?';}
-    var tt=(ctx.stage!=='contact')?timeTest(raw):null;
-    var dd=day==='tomorrow'?'tuesday':(day==='today'?'monday':day);
-    if(dd&&!tt&&ctx.stage!=='contact'){var same=OPEN.filter(function(s){return s[1]===dd;});
-      if(same.length>1){ctx.stage='pick';ctx.day=dd;return svc+'Joe has two open times that day: '+listOr(same.map(function(s){return s[0];}))+'. Which works for you?';}}
-    if(tt&&!dd&&ctx.day)dd=ctx.day;
-    if(tt&&day!=='sunday'&&day!=='friday'){
-      var hits=OPEN.filter(function(s){return tt(s)&&(!dd||s[1]===dd);});
-      if(!ctx.job&&!ctx.stage)ctx.job='Booking request';
-      if(hits.length===1){ctx.slot=hits[0][0];ctx.stage='contact';ctx.day=null;return svc+'Great, I’ll request '+ctx.slot+' for you. May I have your name and phone number so Joe can confirm?';}
-      if(hits.length>1){ctx.stage='pick';return svc+'Joe has that time on more than one day: '+listOr(hits.map(function(s){return s[0];}))+'. Which day works for you?';}
-      ctx.stage='pick';return svc+'Joe doesn’t have that time open. His open times are today from 2 to 5 pm, Tuesday 8 to 11 am, Wednesday 1 to 4 pm, Thursday 8 am to noon or 3 to 6 pm, and Saturday 9 am to 1 pm. Which works best?';
-    }
-    if(ctx.stage==='pick'&&(day||any(t,['yes','sure','ok','okay','sounds good','that works','first one','the first','earliest','perfect']))){
-      ctx.slot=day&&SLOTS[day]?SLOTS[day]:(ctx.slot||'Tuesday, 8 to 11 am');ctx.stage='contact';
-      return 'Great, I’ll request '+ctx.slot+' for you. May I have your name and phone number so Joe can confirm?';
-    }
-    if(day&&SLOTS[day]){ctx.slot=SLOTS[day];ctx.stage='pick';return svc+'Joe has '+SLOTS[day]+' open. Would you like me to request that time?';}
-    if(any(t,['hours','open','close','closing','closed','what time','when are you','opening','business hours','working hours','work weekends','weekends'])){return svc+'Joe works Monday to Saturday, 8 am to 6 pm, and is closed Sundays.';}
-    if(wantsBooking||svc){if(!ctx.job)ctx.job=raw.slice(0,80);ctx.stage='pick';ctx.slot='today, 2 to 5 pm';return svc+'Joe’s next open times are today from 2 to 5 pm, Tuesday 8 to 11 am, or Wednesday 1 to 4 pm. Which works best for you?';}
-    if(cityHit){var cc=cityHit.replace(/\b\w/g,function(x){return x.toUpperCase()});return 'Yes, Joe serves '+cc+'. What can he help you with?';}
-    // 11) small talk
-    if(any(t,['how are you','how are things',"how's it going",'how is it going','hows it going','what s up','whats up'])){return 'I’m doing well, thanks for asking! How can I help you today?';}
-    if(any(t,['hi','hello','hey','hiya','howdy','yo','good morning','good afternoon','good evening','greetings'])&&t.trim().split(' ').length<=6){return 'Hello! I can help with Joe’s services, hours, service area and open times. What do you need?';}
-    if(any(t,['yes','sure','ok','okay'])&&t.trim().split(' ').length<=3){return 'Great. What would you like help with: a booking, prices, hours or the service area?';}
-    if(any(t,['no'])&&t.trim().split(' ').length<=3){return 'No problem. Is there anything else I can help with?';}
-    if(any(t,['licensed','insured','insurance','certified','reviews','warranty','guarantee'])){return 'I don’t have those details in Joe’s approved facts, so I won’t guess. Joe can answer that himself. May I take your name and phone?';}
-    if(any(t,['pay','payment','credit card','cash','e transfer','etransfer','debit'])){return 'I don’t have Joe’s payment details in his approved facts. He can confirm when he calls. Would you like to leave your name and phone?';}
-    if(any(t,['weather','joke','news','sports','score','movie','recipe','stock','bitcoin','politics','sing'])){return 'I can only help with Joe\u2019s plumbing and heating: services, prices, hours, area and booking a time. What can I help you with?';}
-    ctx.stage='contact';
-    return 'I’m not sure about that one, and I only answer from Joe’s approved facts. If you share your name and phone, I’ll pass your question to Joe.';
+    if(!E)return 'Sorry, the demo could not load. Please refresh the page.';
+    var r=E.respond({text:raw,state:dstate,biz:DBIZ,slots:DSLOTS,qa:DQA,today:DTODAY});
+    dstate=r.state;endNow=!!r.end;var note='';
+    r.actions.forEach(function(a){
+      if(a.type==='booking'){try{addDemoReq(a.name||'New customer',a.slotText||'No time picked',(a.urgent?'URGENT: ':'')+(a.job||'Booking request'));}catch(e){}note=' (Demo: open the Owner dashboard tab to see it arrive.)';}
+      else{try{addDemoQ(a.question||'Question',a.name);}catch(e){}note=' (Demo: it now shows under "Questions to answer" in the Owner dashboard tab.)';}
+    });
+    return r.reply.replace(/ Is there anything else I can help with\?$/,note+' Is there anything else I can help with?').replace(/(\?)$/,function(m){return m;})+(note&&!/anything else/.test(r.reply)?note:'');
   }
   function say(t){
     try{if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=1;window.speechSynthesis.speak(u);}catch(e){}
@@ -848,6 +764,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     return el;
   }
   reqs.forEach(function(r){rbox.appendChild(reqCard(r,false));});
+  function addDemoQ(q,name){var box=document.getElementById('dqs');if(!box)return;var d=document.createElement('div');d.className='q';d.textContent='"'+q+'"';var sm=document.createElement('small');sm.textContent='Just now'+(name?' · '+name:'');d.appendChild(sm);box.insertBefore(d,box.firstChild);}
   function addDemoReq(name,when,job){rbox.insertBefore(reqCard([name,when,job],true),rbox.firstChild);left++;rc.textContent=left;}
 })();
 </script>
