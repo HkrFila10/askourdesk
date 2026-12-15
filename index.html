@@ -320,6 +320,10 @@ table.cmp th.us{color:var(--teal);background:var(--teal-bg)}
         <label>Your name<input name="contact_name" maxlength="60" autocomplete="name"></label>
         <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
         <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label class="pf-wide">How did you hear about us?<select name="source">
+          <option value="">Choose one</option><option value="linkedin">LinkedIn</option><option value="walkin">Visit or phone call from us</option>
+          <option value="flyer">Flyer or QR code</option><option value="google">Google search</option><option value="friend">A friend or colleague</option>
+          <option value="facebook">Facebook or WhatsApp group</option><option value="event">Business event or group</option><option value="email">Email from us</option><option value="other">Other</option></select></label>
         <label class="pf-wide">Anything we should know? <span>(optional)</span><textarea name="message" rows="2" maxlength="600" placeholder="What customers usually ask, busy times, how you take bookings today…"></textarea></label>
         <label class="pf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       </div>
@@ -658,6 +662,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   function done() { f.hidden = true; thanks.hidden = false; }
   var q = new URLSearchParams(location.search);
   if (q.get('pilot') === 'thanks') done();
+  var src = q.get('src'); if (src && f.source && f.source.querySelector('option[value="' + src.replace(/[^a-z]/g, '') + '"]')) f.source.value = src.replace(/[^a-z]/g, '');
   if (q.get('pilot') === 'error') { st.textContent = 'Something went wrong. Please try again, or email us.'; st.className = 'pf-status err'; }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
