@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>AskOurDesk</title>
+<script>
+// Sign-in pages and business pages live on the app: send those visitors there, keeping the rest of the address.
+(function () {
+  var p = location.pathname, app = 'https://app.askourdesk.com';
+  if (/^\/admin(\/|$)/.test(p) || /^\/[a-z0-9][a-z0-9-]{1,40}\/?$/.test(p)) location.replace(app + p + location.search + location.hash);
+})();
+</script>
+<style>body{font:16px/1.5 Inter,system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 24px;color:#1D1D1F}a{color:#0B7A6F}</style>
+</head><body>
+<h1>Page not found</h1>
+<p>Go to the <a href="/">AskOurDesk home page</a>, or <a href="https://app.askourdesk.com/admin/login">sign in to your dashboard</a>.</p>
+</body></html>
