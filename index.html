@@ -387,9 +387,21 @@ body.on-demo .fab{display:inline-flex}
 <style>
 .dashwrap{background:var(--soft);min-height:80vh}
 .dash{padding:28px 0 64px;display:flex;flex-wrap:wrap;gap:24px}
-.side{flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px}
-.side span{padding:10px 14px;border-radius:12px;color:#424245;font-size:15px}
-.side span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.side{flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px;position:sticky;top:84px;align-self:flex-start}
+.side button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 14px;border-radius:12px;color:#424245;font-size:15px}
+.side button:hover{background:rgba(255,255,255,.6)}
+.side button:focus-visible{outline:3px solid #5EB8AE;outline-offset:2px}
+.side button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dcols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:22px;min-width:0}
+.dtrio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dmain section{scroll-margin-top:96px}
+.ans{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.ans small{display:block;color:var(--muted);font-size:13px}
+.pill{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#FFF4E5;color:#8A4B00;font-size:12px;font-weight:600}
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:38px 1fr 26px;align-items:center;gap:8px;font-size:13px}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--teal)}.bar b{text-align:right;font-weight:600}
+@media (max-width:1000px){.side{position:static;max-width:none;flex-direction:row;flex-wrap:wrap}.dcols,.dtrio{grid-template-columns:1fr}}
 .dmain{flex:999 1 560px;display:flex;flex-direction:column;gap:22px}
 .drow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
@@ -398,7 +410,7 @@ body.on-demo .fab{display:inline-flex}
 .sw{width:51px;height:31px;border-radius:999px;background:#34C759;display:flex;align-items:center;justify-content:flex-end;padding:2px;transition:background .2s}
 .sw::after{content:"";width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .toggle[aria-pressed="false"] .sw{background:#D1D1D6;justify-content:flex-start}
-.week{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;min-width:620px}
+.week{display:grid;grid-template-columns:repeat(6,minmax(70px,1fr));gap:8px;min-width:460px}
 .week .d{font-size:13px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .week .f,.week .b{padding:9px;border-radius:10px;font-size:13px;margin-bottom:6px}
 .week .f{background:var(--teal-bg);color:#063F39;font-weight:600}.week .b{background:var(--soft);color:var(--muted)}
@@ -409,17 +421,18 @@ body.on-demo .fab{display:inline-flex}
 .req .btn{min-height:40px;font-size:14px;padding:0 16px}
 .fld{display:flex;align-items:center;border:1px solid #D2D2D7;border-radius:12px;overflow:hidden}
 .fld input{flex:1;border:0;padding:12px 14px;font-size:16px}
-.fld span{padding:12px 14px;background:var(--soft);color:var(--muted);font-size:14px}
+.fld span{padding:12px 6px 12px 14px;background:var(--soft);color:var(--muted);font-size:14px;white-space:nowrap}
+.fld input{min-width:0}
 .q{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.q small{display:block;color:var(--muted);font-size:13px}
 </style>
   <div class="demo-note">Demo with sample data. This is what a business owner would see.</div>
   <div class="dashwrap">
   <div class="wrap dash">
-    <div class="side" aria-hidden="true">
-      <span class="on">Overview</span><span>Schedule</span><span>Booking requests</span><span>Questions to answer</span><span>Business facts</span><span>My page</span>
-    </div>
+    <nav class="side" aria-label="Dashboard sections" id="dside">
+      <button type="button" class="on" data-go="d-over">Overview</button><button type="button" data-go="d-times">Open times</button><button type="button" data-go="d-reqs">Booking requests</button><button type="button" data-go="d-qs">Questions to answer</button><button type="button" data-go="d-ans">Approved answers</button><button type="button" data-go="d-page">My page</button><button type="button" data-go="d-report">Report</button>
+    </nav>
     <div class="dmain">
-      <div class="drow" style="justify-content:space-between;align-items:center">
+      <div class="drow" id="d-over" style="justify-content:space-between;align-items:center;scroll-margin-top:96px">
         <div>
           <h1 style="font-size:34px;letter-spacing:-.03em">Good morning, Joe</h1>
           <p class="muted" style="margin:4px 0 0">Joe's Plumbing &amp; Heating · Sample week</p>
@@ -430,45 +443,71 @@ body.on-demo .fab{display:inline-flex}
       <div class="stats">
         <div class="card stat"><small>New booking requests</small><b id="reqcount">3</b></div>
         <div class="card stat"><small>Questions answered this week</small><b>27</b></div>
-        <div class="card stat"><small>Free time slots this week</small><b>9</b></div>
-        <div class="card stat"><small>Page visits this week</small><b>112</b></div>
+        <div class="card stat"><small>Open times this week</small><b>9</b></div>
+        <div class="card stat"><small>Conversations this week</small><b>41</b></div>
       </div>
 
-      <div class="drow">
-        <section class="card pad" style="flex:2 1 520px">
-          <div class="drow" style="justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px">
-            <div><h2 style="font-size:20px;letter-spacing:-.02em">This week's free times</h2><p class="muted" style="margin:4px 0 0;font-size:13px"><span class="dot" style="margin-right:8px"></span>Synced with Google Calendar · free/busy only</p></div>
-            <button class="btn btn-ghost" style="min-height:40px;font-size:14px">Edit hours</button>
-          </div>
-          <div style="overflow-x:auto"><div class="week" id="week"></div></div>
-        </section>
-        <section class="card pad" style="flex:1 1 320px">
-          <h2 style="font-size:20px;letter-spacing:-.02em">Booking requests</h2>
-          <p class="muted" style="margin:2px 0 8px;font-size:13px">From Joe's page. He confirms each one.</p>
-          <div id="reqs"></div>
-        </section>
+      <div class="dcols">
+        <div class="dcol">
+          <section class="card pad" id="d-times">
+            <div class="drow" style="justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px">
+              <div><h2 style="font-size:20px;letter-spacing:-.02em">This week's open times</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Times you set. Customers pick one, you confirm.</p></div>
+              <button class="btn btn-ghost" style="min-height:40px;font-size:14px">Add open time</button>
+            </div>
+            <div style="overflow-x:auto"><div class="week" id="week"></div></div>
+          </section>
+          <section class="card pad" id="d-ans">
+            <div class="drow" style="justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">
+              <h2 style="font-size:20px;letter-spacing:-.02em">Approved answers</h2>
+              <button class="btn btn-ghost" style="min-height:40px;font-size:14px">Edit answers</button>
+            </div>
+            <p class="muted" style="margin:0 0 4px;font-size:13px">Your desk only says what is here. It never makes things up.</p>
+            <div class="ans">What payment methods do you accept?<small>Debit, credit card and e-transfer.</small></div>
+            <div class="ans">Are you licensed and insured?<small>Yes, Joe is a licensed plumber and fully insured.</small></div>
+            <div class="ans">Do you offer a warranty?<span class="pill">Needs an answer</span><small>Passed to you until you fill it in.</small></div>
+          </section>
+          <section class="card pad" id="d-report">
+            <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:6px">Busy days</h2>
+            <p class="muted" style="margin:0;font-size:13px">Customer messages, last 30 days</p>
+            <div class="bars">
+              <div class="bar"><span>Mon</span><i style="width:70%"></i><b>28</b></div>
+              <div class="bar"><span>Tue</span><i style="width:55%"></i><b>22</b></div>
+              <div class="bar"><span>Wed</span><i style="width:45%"></i><b>18</b></div>
+              <div class="bar"><span>Thu</span><i style="width:60%"></i><b>24</b></div>
+              <div class="bar"><span>Fri</span><i style="width:100%"></i><b>40</b></div>
+              <div class="bar"><span>Sat</span><i style="width:80%"></i><b>32</b></div>
+            </div>
+          </section>
+        </div>
+        <div class="dcol">
+          <section class="card pad" id="d-reqs">
+            <h2 style="font-size:20px;letter-spacing:-.02em">Booking requests</h2>
+            <p class="muted" style="margin:2px 0 8px;font-size:13px">From Joe's page. He confirms each one.</p>
+            <div id="reqs"></div>
+          </section>
+          <section class="card pad" id="d-qs">
+            <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:6px">Questions to answer</h2>
+            <p class="muted" style="margin:0 0 4px;font-size:13px">Your desk didn't know these. Answer once and it's added.</p>
+            <div class="q">"Do you install water softeners?"<small>Asked twice this week</small></div>
+            <div class="q">"Do you offer seniors' discounts?"<small>Asked once</small></div>
+            <button class="btn btn-primary" style="margin-top:12px;min-height:40px;font-size:14px">Answer now</button>
+          </section>
+        </div>
       </div>
 
-      <div class="drow">
-        <section class="card pad" style="flex:1 1 300px">
-          <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:6px">Questions to answer</h2>
-          <p class="muted" style="margin:0 0 4px;font-size:13px">Your desk didn't know these. Answer once and it's added.</p>
-          <div class="q">"Do you install water softeners?"<small>Asked twice this week</small></div>
-          <div class="q">"Do you offer seniors' discounts?"<small>Asked once</small></div>
-          <button class="btn btn-primary" style="margin-top:12px;min-height:40px;font-size:14px">Answer now</button>
-        </section>
-        <section class="card pad" style="flex:1 1 300px">
+      <div class="dtrio">
+        <section class="card pad" id="d-page">
           <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:12px">My page</h2>
-          <label for="wn" class="muted" style="font-size:13px;display:block;margin-bottom:6px">Web name</label>
-          <div class="fld"><input id="wn" value="joesplumbing"><span>.askourdesk.com</span></div>
-          <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px"><input type="checkbox" checked style="width:18px;height:18px;accent-color:#0B7A6F">Listed in directory: Plumbers · Mississauga</label>
+          <label for="wn" class="muted" style="font-size:13px;display:block;margin-bottom:6px">Your link</label>
+          <div class="fld"><span>app.askourdesk.com/</span><input id="wn" value="joesplumbing" aria-label="Web name"></div>
+          <p class="muted" style="margin:12px 0 0;font-size:14px">Put it on your Google listing, website, invoices and van.</p>
           <a class="btn btn-dark" href="#demo-page" style="margin-top:16px;min-height:42px;font-size:14px">View my page</a>
         </section>
-        <section class="card pad" style="flex:1 1 300px">
+        <section class="card pad">
           <h2 style="font-size:20px;letter-spacing:-.02em;margin-bottom:6px">What customers asked</h2>
           <div class="q">"Do you work on Saturdays?"<small>Answered from your hours</small></div>
-          <div class="q">"How much for a drain cleaning?"<small>Took details for a quote · lead captured</small></div>
-          <div class="q">"Can you come to Milton?"<small>Outside your area · took details for you</small></div>
+          <div class="q">"How much for a drain cleaning?"<small>Answered from your price list</small></div>
+          <div class="q">"Can you come to Milton?"<small>Not sure · passed to you with their number</small></div>
         </section>
       </div>
     </div>
@@ -554,6 +593,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     else if(h){var el=document.getElementById(h);if(el)el.scrollIntoView();}
   }
   window.addEventListener('hashchange',show);show();
+  (function(){
+    var side=document.getElementById('dside'); if(!side) return;
+    var btns=[].slice.call(side.querySelectorAll('button'));
+    var lock=0;function mark(id,force){if(!force&&Date.now()<lock)return;btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});}
+    btns.forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-go'));if(t){lock=Date.now()+1200;t.scrollIntoView({behavior:'smooth',block:'start'});mark(b.getAttribute('data-go'),true);}});});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
+      btns.forEach(function(b){var t=document.getElementById(b.getAttribute('data-go'));if(t)io.observe(t);});
+    }
+  })();
 
   // business page: slots
   var slotData=[['Today, Mon','2–5 pm'],['Tue','8–11 am'],['Wed','1–4 pm'],['Thu','8 am–12 pm'],['Thu','3–6 pm'],['Sat','9 am–1 pm']];
@@ -750,7 +799,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   };
 
   // dashboard: week
-  var week=[['Mon',[0,'2–5 pm']],['Tue',['8–11 am',0]],['Wed',[0,'1–4 pm']],['Thu',['8 am–12 pm','3–6 pm']],['Fri',[0,0]],['Sat',['9 am–1 pm',0]],['Sun',[0]]];
+  var week=[['Mon',[0,'2–5 pm']],['Tue',['8–11 am',0]],['Wed',[0,'1–4 pm']],['Thu',['8 am–12 pm','3–6 pm']],['Fri',[0,0]],['Sat',['9 am–1 pm',0]]];
   var w=document.getElementById('week');
   week.forEach(function(d){
     var col=document.createElement('div');var h=document.createElement('div');h.className='d';h.textContent=d[0];col.appendChild(h);
