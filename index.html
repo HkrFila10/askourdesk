@@ -257,14 +257,43 @@ table.cmp th.us{color:var(--teal);background:var(--teal-bg)}
 .cta .btn-light{background:#fff;color:var(--ink)}.cta .btn-light:hover{background:#E8E8ED;color:var(--ink)}
 .cta .addr{margin-top:18px;font-size:15px;color:#A9BDBA}
 .cta .addr a{color:#5EEAD4}
+.pilot{max-width:760px;margin:0 auto;text-align:left}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:22px}
+.pilot label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#DCE7E5}.pilot label span{font-weight:400;color:#A9BDBA}
+.pilot input,.pilot select,.pilot textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:0;border-radius:12px;padding:12px 14px;width:100%}
+.pilot textarea{resize:vertical}.pf-wide{grid-column:1/-1}.pf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pilot :focus-visible{outline:3px solid #5EEAD4;outline-offset:2px}
+.pf-status{min-height:24px;margin:14px 0 0;text-align:center;font-size:15px;color:#A9BDBA}.pf-status.err{color:#FCA5A5}
+.pf-thanks{max-width:620px;margin:0 auto;background:rgba(255,255,255,.08);border-radius:20px;padding:28px}.pf-thanks h3{color:#fff;font-size:24px;margin:0 0 6px}.pf-thanks p{margin:0 auto;font-size:17px}
+@media (max-width:640px){.pf-grid{grid-template-columns:1fr}}
 </style>
 <section class="cta" id="pilot">
   <div class="wrap">
     <h2>Be one of our first 10.</h2>
-    <p>We're setting up a small group of GTA businesses for free. Tell us your business name and trade, and we'll build your desk with you.</p>
-    <div class="row">
-      <a class="btn btn-light" href="mailto:hello.askourdesk@gmail.com?subject=AskOurDesk%20free%20pilot&amp;body=Business%20name%3A%0ATrade%3A%0ACity%3A%0APhone%3A%0A">Join the free pilot</a>
-      <a class="btn btn-ghost" style="color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)" href="#demo-page">Try the demo first</a>
+    <p>We're setting up a small group of GTA businesses for free. Tell us about your business and we'll build your desk with you.</p>
+    <form class="pilot" id="pilotform" method="post" action="https://app.askourdesk.com/api/pilot">
+      <div class="pf-grid">
+        <label>Business name *<input name="business_name" required maxlength="80" autocomplete="organization"></label>
+        <label>Type of business<select name="trade">
+          <option value="">Choose one</option><option value="plumber">Plumber</option><option value="hvac">Heating &amp; cooling</option>
+          <option value="salon">Hair &amp; beauty salon</option><option value="clinic">Clinic (dental, physio, wellness)</option>
+          <option value="cleaning">Cleaning service</option><option value="generic">Other local business</option></select></label>
+        <label>City<input name="city" maxlength="60" placeholder="Mississauga" autocomplete="address-level2"></label>
+        <label>Your name<input name="contact_name" maxlength="60" autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label class="pf-wide">Anything we should know? <span>(optional)</span><textarea name="message" rows="2" maxlength="600" placeholder="What customers usually ask, busy times, how you take bookings today…"></textarea></label>
+        <label class="pf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <button class="btn btn-light" type="submit" id="pf-send">Join the free pilot</button>
+        <a class="btn btn-ghost" style="color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)" href="#demo-page">Try the demo first</a>
+      </div>
+      <p class="pf-status" id="pf-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="pf-thanks" id="pf-thanks" hidden>
+      <h3>Thanks, we've got it.</h3>
+      <p>We'll get in touch soon to set up your front desk with you. A confirmation email is on its way.</p>
     </div>
     <p class="addr">Or email us at <a href="mailto:hello.askourdesk@gmail.com">hello.askourdesk@gmail.com</a></p>
   </div>
@@ -584,6 +613,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script src="desk-engine.js"></script>
 <script>
+// "Join the free pilot" form: sends to the app, shows thanks here. Works without script too (the app redirects back).
+(function () {
+  var f = document.getElementById('pilotform'); if (!f) return;
+  var st = document.getElementById('pf-status'), btn = document.getElementById('pf-send'), thanks = document.getElementById('pf-thanks');
+  function done() { f.hidden = true; thanks.hidden = false; }
+  var q = new URLSearchParams(location.search);
+  if (q.get('pilot') === 'thanks') done();
+  if (q.get('pilot') === 'error') { st.textContent = 'Something went wrong. Please try again, or email us.'; st.className = 'pf-status err'; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new URLSearchParams(new FormData(f)); data.set('fmt', 'json');
+    btn.disabled = true; st.className = 'pf-status'; st.textContent = 'Sending… the first send can take up to a minute.';
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 75000);
+    fetch(f.action, { method: 'POST', body: data, signal: ctl.signal })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j && j.ok) { done(); return; }
+        st.className = 'pf-status err'; st.textContent = (j && j.error) || 'Something went wrong. Please try again, or email us.';
+      })
+      .catch(function () { st.className = 'pf-status err'; st.textContent = "We couldn't send that. Please try again, or email hello.askourdesk@gmail.com."; })
+      .then(function () { clearTimeout(t); btn.disabled = false; });
+  });
+})();
+
 (function(){
   // tabs
   var views={home:'v-home','demo-page':'v-demo-page','demo-dashboard':'v-demo-dashboard'};
