@@ -33,6 +33,12 @@ button,input{font:inherit;color:inherit}
 .demo-note{background:var(--soft);color:var(--muted);font-size:13px;text-align:center;padding:9px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:6px}
+.work figure{margin:0}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#F5F5F7}
+.work figcaption{font-size:13px;color:#6E6E73;margin-top:6px;line-height:1.35}
+</style>
 </head>
 <body>
 
@@ -478,6 +484,16 @@ body.on-demo .fab{display:inline-flex}
             <div><b>Water heaters</b><div class="muted" style="font-size:14px">Repair and replacement</div></div>
             <div><b>Furnace repair</b><div class="muted" style="font-size:14px">Gas furnaces, all major brands</div></div>
           </div>
+        </section>
+        <section class="card pad" id="work">
+          <h2>Our work</h2>
+          <div class="work">
+            <figure><img src="demo/work-before.svg" alt="Illustration: leaking kitchen drain before the repair" width="400" height="300" loading="lazy"><figcaption>Before: leaking kitchen drain</figcaption></figure>
+            <figure><img src="demo/work-after.svg" alt="Illustration: new drain pipe after the repair" width="400" height="300" loading="lazy"><figcaption>After: new P-trap, no leaks</figcaption></figure>
+            <figure><img src="demo/work-heater.svg" alt="Illustration: newly installed water heater" width="400" height="300" loading="lazy"><figcaption>New water heater, Brampton</figcaption></figure>
+            <figure><img src="demo/work-furnace.svg" alt="Illustration: gas furnace after a tune-up" width="400" height="300" loading="lazy"><figcaption>Furnace tune-up, Oakville</figcaption></figure>
+          </div>
+          <p class="muted" style="margin:10px 0 0;font-size:13px">Sample pictures for this demo. Real businesses add up to 6 photos of their own jobs from their phone.</p>
         </section>
         <section class="card pad facts">
           <div><small>Hours</small>Mon–Sat, 8 am–6 pm</div>

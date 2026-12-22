@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#DCE6EA"/><rect y="200" width="400" height="100" fill="#B9A58C"/><rect x="40" y="70" width="320" height="140" rx="6" fill="#F4F1EC"/><rect x="40" y="70" width="320" height="18" fill="#8C7B67"/><rect x="150" y="88" width="100" height="16" rx="4" fill="#C9D2D6"/>
+<path d="M200 104v40a22 22 0 0 0 22 22h18v30" fill="none" stroke="#7A8790" stroke-width="16" stroke-linecap="round"/><path d="M200 104v40a22 22 0 0 0 22 22h18v30" fill="none" stroke="#9AA6AE" stroke-width="8" stroke-linecap="round"/>
+<g fill="#4D9DE0"><path d="M226 160c0 6-4 10-8 10s-8-4-8-10 8-14 8-14 8 8 8 14z"/><path d="M214 192c0 5-3 8-6 8s-6-3-6-8 6-11 6-11 6 6 6 11z"/><ellipse cx="215" cy="236" rx="46" ry="8" opacity=".55"/></g>
+<rect x="292" y="182" width="44" height="30" rx="4" fill="#E9B44C"/><path d="M296 182c0-8 36-8 36 0" fill="none" stroke="#C48F2A" stroke-width="4"/>
+<text x="20" y="286" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" opacity=".9">BEFORE</text></svg>
