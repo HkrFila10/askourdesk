@@ -237,6 +237,50 @@ nav.tabs a.btn,nav.tabs a.btn:hover{color:#fff;background:var(--ink)}nav.tabs a.
 </section>
 
 <style>
+.noweb{background:#fff}
+.noweb-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.noweb-card{border-radius:28px;padding:36px;background:var(--soft)}
+.noweb-card.inc{background:var(--teal-bg)}
+.noweb-card h3{font-size:22px;letter-spacing:-.02em;margin:0 0 18px}
+.noweb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.noweb li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.5}
+.noweb li .ck{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
+.noweb li .pin{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.noweb li span.t{color:var(--muted)}.noweb li b{color:var(--ink)}
+.noweb .have{margin:22px 0 0;color:var(--muted);font-size:15.5px}
+@media (max-width:820px){.noweb-grid{grid-template-columns:1fr}.noweb-card{padding:28px 22px}}
+</style>
+<section class="sec noweb" id="no-website">
+  <div class="wrap">
+    <div class="sec-h"><h2>No website? You don't need one.</h2><p>Your AskOurDesk page answers customers and takes bookings on its own. Put the link wherever people find you, and you're done.</p></div>
+    <div class="noweb-grid">
+      <div class="noweb-card inc">
+        <h3>Your page already has</h3>
+        <ul>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Your services, area and hours</b>, with Call and WhatsApp buttons</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Photos of your work</b>: up to 6 jobs, added from your phone</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Answers 24/7</b> by voice or chat, from your approved answers only</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Booking requests</b> into your real open times; you confirm from your phone</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Licensed &amp; insured</b> badge and links to your Google and Facebook reviews</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span class="t"><b>Visitor counts</b>: how many people came, and from where</span></li>
+        </ul>
+      </div>
+      <div class="noweb-card">
+        <h3>Put your link where customers look</h3>
+        <ul>
+          <li><span class="pin" aria-hidden="true">1</span><span class="t"><b>Google Business Profile</b>, in the Website or booking link</span></li>
+          <li><span class="pin" aria-hidden="true">2</span><span class="t"><b>Instagram and TikTok</b> bio</span></li>
+          <li><span class="pin" aria-hidden="true">3</span><span class="t"><b>Facebook page</b>, on the "Book now" button</span></li>
+          <li><span class="pin" aria-hidden="true">4</span><span class="t"><b>WhatsApp Business</b> profile and away message</span></li>
+          <li><span class="pin" aria-hidden="true">5</span><span class="t"><b>QR code</b> on your van, flyers and invoices</span></li>
+        </ul>
+        <p class="have">Already have a website? Keep it, and add an "Ask us" button to it in a couple of minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .how{background:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .step{background:#fff;border-radius:22px;padding:28px}
